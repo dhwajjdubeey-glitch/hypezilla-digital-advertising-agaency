@@ -1,0 +1,7 @@
+import fs from 'fs';
+
+let geo = fs.readFileSync('geo_text.txt', 'utf-8');
+let aeo = fs.readFileSync('aeo_text.txt', 'utf-8');
+
+fs.writeFileSync('geo_fmt.txt', geo.match(/.{1,100}/g).join('\n'));
+fs.writeFileSync('aeo_fmt.txt', aeo.match(/.{1,100}/g).join('\n'));

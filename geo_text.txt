@@ -1,0 +1,10 @@
+import fs from 'fs';
+
+async function fetchSites() {
+  const geo = await fetch('https://getcito.com/services/generative-engine-optimization-geo-services').then(r => r.text());
+  fs.writeFileSync('geo.html', geo);
+  const aeo = await fetch('https://getcito.com/services/answer-engine-optimization-aeo-service').then(r => r.text());
+  fs.writeFileSync('aeo.html', aeo);
+}
+
+fetchSites();
